@@ -1,11 +1,11 @@
-import Todos from './components/Todos.jsx'
+import Notes from './components/Notes.jsx'
 import Info from './components/Info.jsx'
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#f5f5f5] py-8 font-light text-[#111]">
-      <Todos />
-      <Info name="Ingrid Mae M. Ontario" />
+    <div className="bg-[#f5f5f5] font-light text-[#111]">
+      <Notes />
+      <Info name="YOUR NAME" />
     </div>
   )
 }
