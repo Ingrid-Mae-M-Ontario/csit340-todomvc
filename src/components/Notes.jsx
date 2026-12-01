@@ -2,7 +2,7 @@ import { useState } from 'react'
 import NoteCard from './NoteCard.jsx'
 
 function Notes() {
-  const [notes] = useState([
+  const [notes, setNotes] = useState([
     {
       id: 'review-map-and-filter',
       title: 'Review map and filter',
@@ -19,6 +19,21 @@ function Notes() {
   function handleChange(e) {
     const { name, value } = e.target
     setForm({ ...form, [name]: value })
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    const title = form.title.trim()
+    const body = form.body.trim()
+    if (title === '' || body === '') {
+      return
+    }
+
+    setNotes((currentNotes) => [
+      ...currentNotes,
+      { id: crypto.randomUUID(), title, body },
+    ])
+    setForm({ title: '', body: '' })
   }
 
   return (
@@ -38,7 +53,7 @@ function Notes() {
           />
         </div>
 
-        <form className="grid gap-3">
+        <form className="grid gap-3" onSubmit={handleSubmit}>
           <p className="text-[13px] font-normal tracking-wide text-[#949494]">
             NEW NOTE
           </p>
