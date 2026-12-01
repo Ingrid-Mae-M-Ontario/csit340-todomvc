@@ -1,19 +1,24 @@
 import { useState, useEffect } from 'react'
 import NoteCard from './NoteCard.jsx'
 
+const startingNotes = [
+  {
+    id: 'review-map-and-filter',
+    title: 'Review map and filter',
+    body: 'Redo the TodoMVC steps without looking at the guide.',
+  },
+  {
+    id: 'prepare-for-the-quiz',
+    title: 'Prepare for the quiz',
+    body: 'Practice writing one handler for many inputs.',
+  },
+]
+
 function Notes() {
-  const [notes, setNotes] = useState([
-    {
-      id: 'review-map-and-filter',
-      title: 'Review map and filter',
-      body: 'Redo the TodoMVC steps without looking at the guide.',
-    },
-    {
-      id: 'prepare-for-the-quiz',
-      title: 'Prepare for the quiz',
-      body: 'Practice writing one handler for many inputs.',
-    },
-  ])
+  const [notes, setNotes] = useState(() => {
+    const saved = localStorage.getItem('notes')
+    return saved ? JSON.parse(saved) : startingNotes
+  })
   const [form, setForm] = useState({ title: '', body: '' })
   const [search, setSearch] = useState('')
 
